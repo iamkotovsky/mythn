@@ -4,6 +4,11 @@ A small command-line utility for exploring mythological names.
 
 ## Usage
 
+Quick install with cargo
+```bash
+cargo install mythn
+```
+
 ```bash
 # Search names containing "odin"
 mythn -q odin
