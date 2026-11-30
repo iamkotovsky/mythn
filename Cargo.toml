@@ -1,0 +1,16 @@
+[package]
+name = "mythn"
+version = "0.1.0"
+edition = "2024"
+description = "A CLI utility for exploring mythological names"
+license = "MIT"
+repository = "https://github.com/YOUR_USERNAME/mythn"
+readme = "README.md"
+keywords = ["mythology", "names", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+csv = "1.4.0"
+rand = "0.10.4"
+serde = { version = "1.0.229", features = ["derive"] }
