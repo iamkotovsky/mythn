@@ -5,7 +5,7 @@ use csv::Reader;
 use serde::{Deserialize, Deserializer};
 
 const _ROWS: usize = 4096;
-const DATA: &[u8] = include_bytes!("../assets/mythology.csv");
+pub const DATA: &[u8] = include_bytes!("../assets/mythology.csv");
 
 #[derive(Debug, Deserialize, ValueEnum, PartialEq, Eq, Clone, Copy)]
 pub enum Pantheon {
