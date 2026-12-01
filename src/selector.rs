@@ -30,9 +30,15 @@ pub fn select(
         .filter_map(Result::ok)
         .filter(|c| pantheons.is_empty() || pantheons.contains(&c.pantheon))
         .filter(|c| {
-            query
-                .as_deref()
-                .is_none_or(|q| c.name.to_lowercase().contains(&q.to_lowercase()))
+            query.is_none_or(|q| {
+                let q = q.to_lowercase();
+
+                c.name.to_lowercase().contains(&q)
+                    || c.alts
+                        .iter()
+                        .map(Box::as_ref)
+                        .any(|name| name.to_lowercase().contains(&q))
+            })
         })
         .collect();
 
@@ -40,7 +46,7 @@ pub fn select(
         characters.shuffle(&mut rng);
     }
 
-    if let Some(query) = query.as_ref() {
+    if let Some(query) = query {
         characters.sort_unstable_by_key(|c| std::cmp::Reverse(relevance(&c.name, query)));
     }
 
