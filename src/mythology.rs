@@ -1,3 +1,5 @@
+use std::fmt::Display;
+
 use clap::ValueEnum;
 use csv::Reader;
 use serde::{Deserialize, Deserializer};
@@ -102,17 +104,34 @@ pub struct Character {
     pub title: Box<str>,
     #[serde(rename(deserialize = "alternatives"))]
     #[serde(deserialize_with = "deserialize_alts")]
-    pub alts: Vec<Box<str>>,
+    pub alts: Box<[Box<str>]>,
 }
 
-fn deserialize_alts<'a, D>(d: D) -> Result<Vec<Box<str>>, D::Error>
+impl Display for Character {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{} - {} ({}) [{}]",
+            self.name,
+            self.title,
+            self.pantheon.to_possible_value().unwrap().get_name(),
+            self.alts
+                .iter()
+                .map(Box::as_ref)
+                .collect::<Box<[&str]>>()
+                .join(", ")
+        )
+    }
+}
+
+fn deserialize_alts<'a, D>(d: D) -> Result<Box<[Box<str>]>, D::Error>
 where
     D: Deserializer<'a>,
 {
     let value = String::deserialize(d)?;
 
     if value.trim().is_empty() || value.trim().eq_ignore_ascii_case("nan") {
-        return Ok(Vec::new());
+        return Ok(Box::new([]));
     }
 
     Ok(value

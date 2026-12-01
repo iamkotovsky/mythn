@@ -5,7 +5,7 @@ mod selector;
 use std::process::ExitCode;
 
 use args::Args;
-use clap::{Parser, ValueEnum};
+use clap::Parser;
 
 fn main() -> ExitCode {
     let args = Args::parse();
@@ -23,14 +23,8 @@ fn main() -> ExitCode {
 
     println!("{}", characters.len());
 
-    for c in characters {
-        println!(
-            "{} - {} ({}) {:?}",
-            c.name,
-            c.title,
-            c.pantheon.to_possible_value().unwrap().get_name(),
-            c.alts
-        )
+    for character in characters {
+        println!("{character}")
     }
 
     ExitCode::SUCCESS
