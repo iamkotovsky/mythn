@@ -1,3 +1,5 @@
+use std::num::NonZeroUsize;
+
 use clap::Parser;
 
 use crate::mythology::Pantheon;
@@ -19,5 +21,5 @@ pub struct Args {
 
     /// Maximum number of results
     #[arg(long, short)]
-    pub limit: Option<usize>,
+    pub limit: Option<NonZeroUsize>,
 }
